@@ -1,0 +1,159 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 32,
+    "spacing": 4,
+    "mode": "hide",
+    "start_hidden": true,
+
+    "modules-left": [
+        "niri/workspaces"
+    ],
+    "modules-center": [
+        "niri/window"
+    ],
+    "modules-right": [
+        "cpu",
+        "memory",
+        "backlight",
+        "pulseaudio",
+        "battery",
+        "custom/wifi",
+        "custom/bluetooth",
+        "clock",
+        "tray"
+    ],
+
+    "niri/workspaces": {
+        "format": "{icon}",
+        "all-outputs": false,
+        "sort-by-name": false,
+        "format-icons": {
+            "1": "1",
+            "2": "2",
+            "3": "3",
+            "4": "4",
+            "5": "5",
+            "6": "6",
+            "7": "7",
+            "8": "8",
+            "9": "9"
+        }
+    },
+
+    "niri/window": {
+        "format": "{}",
+        "rewrite": {
+            "(.*) - Mozilla Firefox": "\uf269 $1",
+            "(.*) - Brave": "\uf269 $1",
+            "(.*) - Chromium": "\uf268 $1",
+            "(.*) - zsh": "\uf120 $1",
+            "(.*) - bash": "\uf120 $1",
+            "(.*) - fish": "\uf120 $1",
+            "(.*) - Ghostty": "\uf120 $1",
+            "(.*) - Visual Studio Code": "\uf121 $1",
+            "(.*) - VSCodium": "\uf121 $1"
+        },
+        "separate-outputs": false,
+        "icon": false,
+        "max-length": 50,
+        "expand": true
+    },
+
+    "cpu": {
+        "format": "\uf2db {usage}%",
+        "interval": 5,
+        "tooltip": true,
+        "tooltip-format": "CPU: {usage}%\nLoad: {load}"
+    },
+
+    "memory": {
+        "format": "\uf538 {}%",
+        "interval": 10,
+        "tooltip": true,
+        "tooltip-format": "RAM: {used}GiB / {total}GiB"
+    },
+
+    "backlight": {
+        "format": "\uf185 {percent}%",
+        "on-scroll-up": "brightnessctl set +5%",
+        "on-scroll-down": "brightnessctl set 5%-"
+    },
+
+    "custom/wifi": {
+        "format": "{}",
+        "exec": "/home/TethheTwo/.config/waybar/scripts/wifi-status.sh",
+        "on-click": "/home/TethheTwo/.config/waybar/scripts/wifi-toggle.sh",
+        "on-click-right": "nm-connection-editor",
+        "interval": 5,
+        "tooltip": false
+    },
+
+    "custom/bluetooth": {
+        "format": "{}",
+        "exec": "/home/TethheTwo/.config/waybar/scripts/bt-status.sh",
+        "on-click": "/home/TethheTwo/.config/waybar/scripts/bt-toggle.sh",
+        "interval": 10,
+        "tooltip": false
+    },
+
+    "network": {
+        "format-wifi": "\uf1eb {signalStrength}%",
+        "format-ethernet": "\uf6ff {ifname}",
+        "format-disconnected": "\uf127 Offline",
+        "tooltip-format": "{ifname}: {ipaddr}/{cidr}\nGateway: {gwaddr}",
+        "tooltip-format-wifi": "{essid} ({signalStrength}%)\n{ifname}: {ipaddr}",
+        "on-click": "nm-connection-editor"
+    },
+
+    "pulseaudio": {
+        "format": "{icon} {volume}%",
+        "format-muted": "\uf026 Muted",
+        "format-icons": {
+            "headphone": "\uf025",
+            "headset": "\uf025",
+            "default": ["\uf027", "\uf027", "\uf028"]
+        },
+        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "on-click-right": "pavucontrol",
+        "on-scroll-up": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05+ -l 1.0",
+        "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05-"
+    },
+
+    "battery": {
+        "states": {
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{icon} {capacity}%",
+        "format-charging": "\uf0e7 {capacity}%",
+        "format-plugged": "\uf1e6 {capacity}%",
+        "format-full": "{icon} {capacity}%",
+        "format-icons": ["\uf244", "\uf243", "\uf242", "\uf241", "\uf240"],
+        "tooltip-format": "Battery: {capacity}%\nTime: {time}\nPower: {power}W"
+    },
+
+    "clock": {
+        "format": "\uf017 {:%H:%M}",
+        "format-alt": "\uf073 {:%a %d %b %H:%M}",
+        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+        "calendar": {
+            "mode": "month",
+            "mode-mon-col": 3,
+            "weeks-pos": "right",
+            "on-scroll": 1,
+            "format": {
+                "months": "<span color='#ffffff'><b>{}</b></span>",
+                "days": "<span color='#e0e0e0'>{}</span>",
+                "weeks": "<span color='#66cccc'>W{}</span>",
+                "weekdays": "<span color='#ffcc66'><b>{}</b></span>",
+                "today": "<span color='#ff6666'><b><u>{}</u></b></span>"
+            }
+        }
+    },
+
+    "tray": {
+        "icon-size": 16,
+        "spacing": 8
+    }
+}
