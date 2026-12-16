@@ -1,0 +1,136 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+
+  "logo": {
+    "type": "kitty",
+    "source": "/home/TethheTwo/.config/wallpapers/wallpaper7.png",
+    "width": 28,
+    "padding": {
+      "top": 1,
+      "left": 2,
+      "right": 4
+    }
+  },
+
+  "display": {
+    "separator": " │ ",
+    "color": {
+      "separator": "magenta",
+      "title": "yellow"
+    }
+  },
+
+  "modules": [
+    {
+      "type": "title",
+      "key": " "
+    },
+
+    {
+      "type": "custom",
+      "format": "\u001b[90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m"
+    },
+
+    {
+      "type": "custom",
+      "format": "\u001b[31m󰌽 SYSTEM\u001b[0m"
+    },
+    {
+      "type": "os",
+      "key": "󰣇 OS       ",
+      "keyColor": "red"
+    },
+    {
+      "type": "host",
+      "key": "󰇄 Host     ",
+      "keyColor": "red"
+    },
+    {
+      "type": "kernel",
+      "key": "󰒋 Kernel   ",
+      "keyColor": "red"
+    },
+    {
+      "type": "shell",
+      "key": " Shell    ",
+      "keyColor": "red"
+    },
+    {
+      "type": "custom",
+      "format": "\u001b[32m󰍛 HARDWARE\u001b[0m"
+    },
+    {
+      "type": "cpu",
+      "key": " CPU      ",
+      "keyColor": "green",
+      "format": "{name}"
+    },
+    {
+      "type": "gpu",
+      "key": "󰢮 GPU      ",
+      "keyColor": "green"
+    },
+    {
+      "type": "memory",
+      "key": " RAM      ",
+      "keyColor": "green"
+    },
+    {
+      "type": "disk",
+      "key": " Disk /   ",
+      "keyColor": "green",
+      "folders": "/",
+      "format": "{size-used} / {size-total} ({size-percentage})"
+    },
+    {
+      "type": "disk",
+      "key": " Disk Data",
+      "keyColor": "green",
+      "folders": "/mnt/Data",
+      "format": "{size-used} / {size-total} ({size-percentage})"
+    },
+    {
+      "type": "custom",
+      "format": "\u001b[33m󰖩 SESSION\u001b[0m"
+    },
+    {
+      "type": "wm",
+      "key": " WM       ",
+      "keyColor": "yellow"
+    },
+    {
+      "type": "terminal",
+      "key": " Terminal ",
+      "keyColor": "yellow"
+    },
+    {
+      "type": "uptime",
+      "key": "󰅐 Uptime   ",
+      "keyColor": "yellow"
+    },
+    {
+      "type": "custom",
+      "format": "\u001b[36m󰩟 NETWORK\u001b[0m"
+    },
+    {
+      "type": "localip",
+      "key": "󰩠 Local IP ",
+      "keyColor": "cyan"
+    },
+    {
+      "type": "publicip",
+      "key": "󰇧 Public IP",
+      "keyColor": "cyan"
+    },
+
+    {
+      "type": "break"
+    },
+
+    {
+      "type": "colors",
+      "paddingLeft": 2,
+      "symbol": "██"
+    }
+  ]
+}
